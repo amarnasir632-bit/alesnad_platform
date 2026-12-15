@@ -41,7 +41,7 @@ $httpRequest = static function (array &$client, string $method, string $path, ?a
     $content = '';
     if ($body !== null) {
         $headers[] = 'Content-Type: application/json';
-        $content = json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+        $content = $body === [] ? '{}' : json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
     $context = stream_context_create(['http' => [
         'method' => $method,
@@ -93,6 +93,8 @@ try {
     $studentLookup = $pdo->prepare('SELECT id FROM students WHERE user_id=:user');
     $studentLookup->execute(['user' => $fixtureUsers['student']['id']]);
     $fixtureStudentId = (int) $studentLookup->fetchColumn();
+    $pdo->prepare('INSERT INTO manual_content_access(student_id,granted_by,grant_reason) VALUES(:student,:admin,:reason)')
+        ->execute(['student' => $fixtureStudentId, 'admin' => $fixtureUsers['admin']['id'], 'reason' => 'integration test']);
     $subject = $pdo->prepare('INSERT INTO subjects(code,name) VALUES(:code,:name) RETURNING id');
     $subject->execute(['code' => 'PHASE8_' . strtoupper($suffix), 'name' => 'Phase 8 ' . $suffix]);
     $fixtureSubjectId = (int) $subject->fetchColumn();
@@ -247,6 +249,7 @@ try {
         if ($fixturePlanId !== null) $pdo->prepare('DELETE FROM subscription_plans WHERE id=?')->execute([$fixturePlanId]);
         if ($apiPlanCode !== null) $pdo->prepare('DELETE FROM subscription_plans WHERE code=?')->execute([$apiPlanCode]);
         foreach ($fixtureEmployeeIds as $employeeId) $pdo->prepare('DELETE FROM teaching_assignments WHERE employee_id=?')->execute([$employeeId]);
+        if ($fixtureStudentId !== null) $pdo->prepare('DELETE FROM manual_content_access WHERE student_id=?')->execute([$fixtureStudentId]);
         if ($fixtureStudentId !== null) $pdo->prepare('DELETE FROM students WHERE id=?')->execute([$fixtureStudentId]);
         foreach ($fixtureEmployeeIds as $employeeId) $pdo->prepare('DELETE FROM employees WHERE id=?')->execute([$employeeId]);
         if ($fixtureClassSubjectId !== null) $pdo->prepare('DELETE FROM class_subjects WHERE id=?')->execute([$fixtureClassSubjectId]);

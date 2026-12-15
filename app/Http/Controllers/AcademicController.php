@@ -58,7 +58,7 @@ function api_admin_class_subjects(): never
          LEFT JOIN employees e ON e.id = ta.employee_id AND e.is_active = TRUE
          LEFT JOIN users u ON u.id = e.user_id AND u.is_active = TRUE
          WHERE cs.is_active = TRUE AND c.is_active = TRUE AND st.is_active = TRUE AND s.is_active = TRUE
-         ORDER BY st.sort_order, c.sort_order, s.sort_order, cs.id'
+         ORDER BY st.sort_order, c.sort_order, s.name, cs.id'
     );
     $statement->execute();
     json_response(200, ['data' => ['class_subjects' => $statement->fetchAll()]]);

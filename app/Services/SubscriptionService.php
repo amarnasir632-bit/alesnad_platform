@@ -127,7 +127,7 @@ function subscription_plan_input(array $input, ?array $existing = null): array
     $active = array_key_exists('is_active', $input)
         ? (is_bool($input['is_active']) ? $input['is_active'] : throw new ApiException(422, 'validation_failed', 'is_active يجب أن تكون قيمة منطقية.'))
         : ($existing ? database_boolean($existing['is_active']) : false);
-    return ['code' => $code, 'name' => $name, 'description' => $description, 'duration_days' => (int) $duration, 'price' => $price, 'currency' => $currency, 'is_active' => $active];
+    return ['code' => $code, 'name' => $name, 'description' => $description, 'duration_days' => (int) $duration, 'price' => $price, 'currency' => $currency, 'is_active' => $active ? 'true' : 'false'];
 }
 
 function subscription_create_plan(array $input, int $actorId): array

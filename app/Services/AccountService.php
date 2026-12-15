@@ -123,7 +123,7 @@ function update_managed_account(int $id, array $input): array
         if (array_key_exists('is_active', $input)) {
             if (!is_bool($input['is_active'])) throw new InvalidArgumentException('is_active يجب أن تكون قيمة منطقية.');
             if (!$input['is_active'] && database_boolean($user['is_active']) && is_admin_account($pdo, $id)) ensure_not_last_admin($pdo, $id);
-            $sets[] = 'is_active=:active'; $params['active'] = $input['is_active'];
+            $sets[] = 'is_active=:active'; $params['active'] = $input['is_active'] ? 'true' : 'false';
         }
         if (array_key_exists('class_id', $input)) {
             $student = $pdo->prepare('SELECT id FROM students WHERE user_id = :id FOR UPDATE');

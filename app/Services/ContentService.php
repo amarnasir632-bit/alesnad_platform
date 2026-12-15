@@ -106,7 +106,7 @@ function content_create_resource(array $actor, array $input, array $file): array
         'title' => content_text($input['title'] ?? null, 'title', 200, true),
         'resource_type' => $type,
         'description' => content_text($input['description'] ?? null, 'description', 5000),
-        'source_reference' => content_text($input['source_reference'] ?? null, 'source_reference'),
+        'source_reference' => content_text($input['source_reference'] ?? null, 'source_reference', 5000),
         'source_owner' => content_text($input['source_owner'] ?? null, 'source_owner', 200),
         'copyright_license' => content_text($input['copyright_license'] ?? null, 'copyright_license', 200),
         'uploaded_by' => null,
@@ -151,7 +151,7 @@ function content_create_video_upload(array $actor, array $input): array
     $lessonId = ($input['lesson_id'] ?? '') === '' ? null : content_positive_id($input['lesson_id'], 'lesson_id');
     $title = content_text($input['title'] ?? null, 'title', 200, true);
     $description = content_text($input['description'] ?? null, 'description', 5000);
-    $sourceReference = content_text($input['source_reference'] ?? null, 'source_reference');
+    $sourceReference = content_text($input['source_reference'] ?? null, 'source_reference', 5000);
     $sourceOwner = content_text($input['source_owner'] ?? null, 'source_owner', 200);
     $license = content_text($input['copyright_license'] ?? null, 'copyright_license', 200);
     $db = database_connection();
@@ -315,7 +315,7 @@ function content_create_past_exam(array $actor, array $input, array $file): arra
         'class_subject_id' => $classSubjectId,
         'title' => content_text($input['title'] ?? null, 'title', 150, true),
         'academic_year' => $year,
-        'source_reference' => content_text($input['source_reference'] ?? null, 'source_reference'),
+        'source_reference' => content_text($input['source_reference'] ?? null, 'source_reference', 5000),
         'source_owner' => content_text($input['source_owner'] ?? null, 'source_owner', 200),
         'copyright_license' => content_text($input['copyright_license'] ?? null, 'copyright_license', 200),
     ];
@@ -361,7 +361,7 @@ function content_normalize_question_options(mixed $options): array
         $text = content_text($option['option_text'] ?? null, 'option_text', PHP_INT_MAX, true);
         $correct = $option['is_correct'] ?? false;
         if (!is_bool($correct)) throw new ApiException(422, 'validation_failed', 'is_correct يجب أن يكون true أو false.');
-        $normalized[] = ['option_text' => $text, 'is_correct' => $correct, 'sort_order' => $index];
+        $normalized[] = ['option_text' => $text, 'is_correct' => $correct ? 'true' : 'false', 'sort_order' => $index];
     }
     return $normalized;
 }
@@ -410,7 +410,7 @@ function content_create_question(array $actor, array $input): array
         'question_type' => $type,
         'difficulty' => $difficulty,
         'explanation' => content_text($input['explanation'] ?? null, 'explanation', PHP_INT_MAX),
-        'source_reference' => content_text($input['source_reference'] ?? null, 'source_reference'),
+        'source_reference' => content_text($input['source_reference'] ?? null, 'source_reference', 5000),
         'source_owner' => content_text($input['source_owner'] ?? null, 'source_owner', 200),
         'copyright_license' => content_text($input['copyright_license'] ?? null, 'copyright_license', 200),
     ];

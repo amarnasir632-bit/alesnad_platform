@@ -154,7 +154,7 @@ function quiz_create(array $actor, array $input): array
         $statement->execute([
             'class_subject_id' => $classSubjectId, 'title' => $title, 'description' => $description,
             'duration_minutes' => $duration, 'total_marks' => $total, 'passing_marks' => $passing,
-            'starts_at' => $startsAt, 'ends_at' => $endsAt, 'requires_subscription' => $requiresSubscription,
+            'starts_at' => $startsAt, 'ends_at' => $endsAt, 'requires_subscription' => $requiresSubscription ? 'true' : 'false',
             'created_by' => $employeeId,
         ]);
         $quiz = $statement->fetch();
@@ -229,7 +229,8 @@ function quiz_update(array $actor, int $quizId, array $input): array
             $assignments = [];
             foreach ($data as $field => $_) $assignments[] = $field . ' = :' . $field;
             $statement = $db->prepare('UPDATE quizzes SET ' . implode(', ', $assignments) . ' WHERE id = :id RETURNING id, class_subject_id, title, description, duration_minutes, total_marks, passing_marks, starts_at, ends_at, is_published, requires_subscription');
-            $statement->execute($data + ['id' => $quizId]);
+            $params = array_map(static fn(mixed $value): mixed => is_bool($value) ? ($value ? 'true' : 'false') : $value, $data);
+            $statement->execute($params + ['id' => $quizId]);
             $updated = $statement->fetch();
         } else {
             $updated = $quiz;
