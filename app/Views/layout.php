@@ -91,12 +91,14 @@ if ($user) {
                 </a>
               </li>
             <?php endif; ?>
+            <?php if ($user): ?>
             <li>
               <a class="nav-item-link <?= ($currentPage === 'subjects' || $currentPage === 'subject') ? 'active' : '' ?>" href="<?= e(url('subjects')) ?>">
                 <span class="nav-icon" aria-hidden="true">📚</span>
                 <span class="nav-label">المواد الدراسية</span>
               </a>
             </li>
+            <?php endif; ?>
             <?php if ($user && (user_has_permission('content.read') || user_has_permission('content.upload') || user_has_permission('content.review'))): ?>
               <li>
                 <a class="nav-item-link <?= $currentPage === 'library' ? 'active' : '' ?>" href="<?= e(url('library')) ?>">
@@ -315,6 +317,7 @@ if ($user) {
 
           <nav class="footer-quick-links" aria-label="روابط سريعة">
             <a href="<?= e(url('home')) ?>">الرئيسية</a>
+            <?php if ($user): ?>
             <span class="sep" aria-hidden="true">•</span>
             <a href="<?= e(url('subjects')) ?>">المواد والدروس</a>
             <span class="sep" aria-hidden="true">•</span>
@@ -323,6 +326,7 @@ if ($user) {
             <a href="<?= e(url('library')) ?>">المكتبة الرقمية</a>
             <span class="sep" aria-hidden="true">•</span>
             <a href="<?= e(url('sessions')) ?>">الحصص المباشرة</a>
+            <?php endif; ?>
             <span class="sep" aria-hidden="true">•</span>
             <a href="<?= e(url('guide')) ?>">دليل المنصة والواجهات</a>
           </nav>
@@ -332,7 +336,7 @@ if ($user) {
             <span class="footer-dot-sep">·</span>
             <span class="footer-dev-credit">
               إشراف وتطوير <strong>شركة AL WARITH</strong>
-              <img src="/assets/brand/al-warith-logo.jpg" alt="شعار شركة الوارث" class="footer-dev-logo">
+              <img src="/assets/brand/al-warith-logo.svg" alt="شعار شركة الوارث" class="footer-dev-logo">
             </span>
           </div>
         </div>
@@ -343,8 +347,9 @@ if ($user) {
 
   <nav class="mobile-bottom-nav" aria-label="تنقل سريع">
     <a class="<?= $currentPage === 'home' ? 'active' : '' ?>" href="<?= e(url('home')) ?>"><span aria-hidden="true">🏠</span>الرئيسية</a>
-    <a class="<?= ($currentPage === 'subjects' || $currentPage === 'subject') ? 'active' : '' ?>" href="<?= e(url('subjects')) ?>"><span aria-hidden="true">📚</span>المواد</a>
     <?php if ($user): ?>
+    <a class="<?= ($currentPage === 'subjects' || $currentPage === 'subject') ? 'active' : '' ?>" href="<?= e(url('subjects')) ?>"><span aria-hidden="true">📚</span>المواد</a>
+
       <a class="<?= $currentPage === 'quizzes' ? 'active' : '' ?>" href="<?= e(url('quizzes')) ?>"><span aria-hidden="true">📝</span>الاختبارات</a>
       <a class="<?= $currentPage === 'account' ? 'active' : '' ?>" href="<?= e(url('account')) ?>"><span aria-hidden="true">👤</span>حسابي</a>
     <?php else: ?>

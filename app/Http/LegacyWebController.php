@@ -1056,7 +1056,8 @@ try {
             $contentView = PROJECT_ROOT . '/app/Views/sessions.php';
         }
     } elseif ($page === 'subjects' || $page === 'home') {
-        $data['subjects'] = list_class_subjects($page === 'home' ? 3 : 50);
+        if ($page === 'subjects') require_login();
+        $data['subjects'] = current_user() ? list_class_subjects($page === 'home' ? 3 : 50) : [];
         if ($page === 'home') {
             $studentClassId = null;
             if (!empty($_SESSION['user']['id']) && in_array('student', $_SESSION['user']['roles'] ?? [], true)) {
@@ -1072,6 +1073,7 @@ try {
             $contentView = PROJECT_ROOT . '/app/Views/subjects.php';
         }
     } elseif ($page === 'subject') {
+        require_login();
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         $data['subject'] = $id ? find_class_subject($id) : null;
         if (!$data['subject']) {

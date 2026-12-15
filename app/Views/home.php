@@ -202,7 +202,7 @@ $isStudent = $user && user_has_role('student');
         <p class="hero-lead">بيئة تعليمية عربية حديثة تجمع المواد والدروس، بنك الأسئلة، الامتحانات السابقة، والحصص التفاعلية لمساعدتك في تحقيق أعلى النتائج.</p>
         <div class="hero-actions">
           <a class="button button-primary button-large" href="<?= e(url('register')) ?>">ابدأ الآن: إنشاء حساب طالب ←</a>
-          <a class="button button-secondary button-large" href="<?= e(url('subjects')) ?>">تصفح المواد الدراسية أولاً</a>
+          <a class="button button-secondary button-large" href="<?= e(url('login')) ?>">تسجيل الدخول</a>
         </div>
       </div>
       <div class="visual-box" aria-label="شعار منصة الإسناد الأكاديمي">
@@ -217,8 +217,8 @@ $isStudent = $user && user_has_role('student');
     <h2>ابدأ من هنا — ثلاث خطوات فقط</h2>
     <ol class="start-steps-grid">
       <li><a href="<?= e(url('register')) ?>"><span class="step-num-badge">1</span><strong>أنشئ حسابك</strong><small>حساب طالب جديد في دقيقة، أو سجّل دخولك إن كان لديك حساب.</small></a></li>
-      <li><a href="<?= e(url('subjects')) ?>"><span class="step-num-badge">2</span><strong>اختر مادتك</strong><small>تصفح مواد صفك الدراسي وافتح الدرس الذي تريده.</small></a></li>
-      <li><a href="<?= e(url('questions')) ?>"><span class="step-num-badge">3</span><strong>ادرس واختبر نفسك</strong><small>تدرّب على بنك الأسئلة ثم ادخل الاختبارات الإلكترونية.</small></a></li>
+      <li><a href="<?= e(url('login')) ?>"><span class="step-num-badge">2</span><strong>اختر مادتك</strong><small>تصفح مواد صفك الدراسي وافتح الدرس الذي تريده.</small></a></li>
+      <li><a href="<?= e(url('login')) ?>"><span class="step-num-badge">3</span><strong>ادرس واختبر نفسك</strong><small>تدرّب على بنك الأسئلة ثم ادخل الاختبارات الإلكترونية.</small></a></li>
     </ol>
   </section>
 <?php endif; ?>
@@ -260,11 +260,14 @@ $announcementCover = $topAnnouncement ? get_announcement_cover_data($topAnnounce
     <?php if ($isAdmin || $isTeacher): ?>
       <a href="<?= e(url('announcements')) ?>" class="button button-small button-outline">📢 إدارة الإعلانات</a>
     <?php endif; ?>
+    <?php if ($user): ?>
     <a href="<?= e(url('sessions')) ?>" class="button button-small button-primary">📅 جدول الحصص المباشرة</a>
     <a href="<?= e(url('subjects')) ?>" class="button button-small button-secondary">📚 المقررات الدراسية</a>
+    <?php endif; ?>
   </div>
 </section>
 
+<?php if ($user): ?>
 <!-- =========================================================================
      عرض المواد الدراسية المقررة (الكتالوج المتاح)
      ========================================================================= -->
@@ -336,3 +339,4 @@ $announcementCover = $topAnnouncement ? get_announcement_cover_data($topAnnounce
     <?php endif; ?>
   </div>
 </section>
+<?php endif; ?>
