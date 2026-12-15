@@ -335,8 +335,11 @@ if ($user) {
             <span class="footer-copyright">جميع الحقوق محفوظة © <?= date('Y') ?> منصة الإسناد الأكاديمي</span>
             <span class="footer-dot-sep">·</span>
             <span class="footer-dev-credit">
-              إشراف وتطوير <strong>شركة AL WARITH</strong>
-              <img src="/assets/brand/al-warith-logo.svg" alt="شعار شركة الوارث" class="footer-dev-logo">
+              إشراف وتطوير
+              <a class="footer-dev-link" href="https://alwarithtech.com" target="_blank" rel="noopener" aria-label="موقع شركة الوارث">
+                <strong>شركة AL WARITH</strong>
+                <img src="/assets/brand/al-warith-logo.svg" alt="شعار شركة الوارث" class="footer-dev-logo">
+              </a>
             </span>
           </div>
         </div>

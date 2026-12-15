@@ -1875,6 +1875,19 @@ select option {
   color: #c0d5ed;
 }
 
+.footer-dev-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-dev-link:hover strong,
+.footer-dev-link:focus-visible strong {
+  text-decoration: underline;
+}
+
 .footer-dev-logo {
   width: auto;
   height: 28px;
