@@ -4009,3 +4009,13 @@ select option {
   .mobile-bottom-nav a.active { color: var(--blue-primary); box-shadow: inset 0 3px 0 var(--gold); }
   .site-footer { padding-bottom: 84px; }
 }
+
+/* أيقونات SVG الموحدة */
+.ui-icon { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.22em; flex: none; }
+.nav-icon .ui-icon, .mobile-bottom-nav .ui-icon { width: 1.35em; height: 1.35em; }
+.action-icon .ui-icon, .task-icon .ui-icon, .triad-icon .ui-icon, .overview-icon .ui-icon, .cover-icon-badge .ui-icon { width: 1em; height: 1em; color: var(--blue-primary); }
+@media (max-width: 992px) {
+  /* الشعار فوق النص في البطل بالهاتف */
+  .hero-grid .visual-box { order: -1; }
+  .visual-circle { width: min(180px, 55vw); }
+}

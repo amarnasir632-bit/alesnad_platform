@@ -1121,5 +1121,7 @@ try {
 }
 
 $flashes = consume_flashes();
+ob_start();
 require PROJECT_ROOT . '/app/Views/layout.php';
+echo replace_emoji_icons((string) ob_get_clean());
 }

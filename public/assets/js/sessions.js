@@ -41,11 +41,11 @@
         if (selected.default_teacher_id) {
           teacherInput.value = selected.default_teacher_id;
           if (teacherHint) {
-            teacherHint.textContent = `✓ تم تحديد الأستاذ المسند تلقائياً: ${selected.default_teacher_name} (رقم الملف: ${selected.default_teacher_id})`;
+            teacherHint.textContent = `تم تحديد الأستاذ المسند تلقائياً: ${selected.default_teacher_name} (رقم الملف: ${selected.default_teacher_id})`;
             teacherHint.style.color = '#15803d';
           }
         } else if (teacherHint) {
-          teacherHint.textContent = '⚠️ لم يتم إسناد أستاذ لهذه المادة بعد؛ أدخل رقم ملف الأستاذ يدوياً.';
+          teacherHint.textContent = 'لم يتم إسناد أستاذ لهذه المادة بعد؛ أدخل رقم ملف الأستاذ يدوياً.';
           teacherHint.style.color = '#b45309';
         }
       }
@@ -112,18 +112,18 @@
       values.scheduled_at = parsedDate.toISOString();
 
       await api('/api/v1/teacher/sessions', 'POST', values);
-      showMessage(targetFeedback, '✅ تمت جدولة الحصة بنجاح! جارٍ تحديث الجدول الآن…', false);
+      showMessage(targetFeedback, 'تمت جدولة الحصة بنجاح! جارٍ تحديث الجدول الآن…', false);
       if (feedback && feedback !== targetFeedback) {
-        showMessage(feedback, '✅ تمت جدولة الحصة بنجاح!', false);
+        showMessage(feedback, 'تمت جدولة الحصة بنجاح!', false);
       }
       setTimeout(() => {
         window.location.reload();
       }, 900);
     } catch (error) {
-      showMessage(targetFeedback, '❌ ' + (error.message || 'تعذر جدولة الحصة.'), true);
+      showMessage(targetFeedback, '' + (error.message || 'تعذر جدولة الحصة.'), true);
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>🎥 اعتماد وجدولة الحصة الآن</span>';
+        submitBtn.innerHTML = '<span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10.5 7-3.5v10l-7-3.5"/></svg> اعتماد وجدولة الحصة الآن</span>';
       }
     }
   });
@@ -172,7 +172,7 @@
 
       activeWhipResourceUrl = whipResponse.headers.get('Location');
       statusEl.className = 'message success';
-      statusEl.textContent = '🔴 البث المباشر نشط الآن من المتصفح عبر Cloudflare Stream!';
+      statusEl.textContent = 'البث المباشر نشط الآن من المتصفح عبر Cloudflare Stream!';
       startBtn.disabled = true;
       stopBtn.disabled = false;
     } catch (err) {
@@ -232,7 +232,7 @@
 
           const title = document.createElement('h4');
           title.style.margin = '0 0 8px 0';
-          title.textContent = '🎥 البث المباشر من المتصفح (كاميرا ومايكروفون)';
+          title.textContent = 'البث المباشر من المتصفح (كاميرا ومايكروفون)';
 
           const preview = document.createElement('video');
           preview.autoplay = true;
@@ -257,7 +257,7 @@
           const startBBtn = document.createElement('button');
           startBBtn.className = 'button button-primary button-small';
           startBBtn.type = 'button';
-          startBBtn.textContent = '🔴 بدء بث الكاميرا الآن';
+          startBBtn.textContent = 'بدء بث الكاميرا الآن';
 
           const stopBBtn = document.createElement('button');
           stopBBtn.className = 'button button-danger button-small';
@@ -276,7 +276,7 @@
         const voiceBtn = document.createElement('button');
         voiceBtn.className = 'button button-secondary button-small';
         voiceBtn.style.margin = '8px 0';
-        voiceBtn.textContent = '🎙️ إدارة طلبات التحدث للطلاب';
+        voiceBtn.textContent = 'إدارة طلبات التحدث للطلاب';
         const voiceListContainer = document.createElement('div');
         voiceListContainer.className = 'voice-requests-list';
         voiceBtn.addEventListener('click', async () => {
@@ -315,7 +315,7 @@
                 if (req.status === 'PENDING') {
                   const approveBtn = document.createElement('button');
                   approveBtn.className = 'button button-small button-primary';
-                  approveBtn.textContent = '✓ سماح بالتحدث';
+                  approveBtn.textContent = 'سماح بالتحدث';
                   approveBtn.addEventListener('click', async () => {
                     await api(`/api/v1/teacher/sessions/${id}/voice-requests/${req.id}`, 'PATCH', { status: 'APPROVED' });
                     voiceBtn.click();
@@ -325,7 +325,7 @@
                 if (req.status === 'APPROVED') {
                   const revokeBtn = document.createElement('button');
                   revokeBtn.className = 'button button-small button-danger';
-                  revokeBtn.textContent = '🔇 كتم / إنهاء';
+                  revokeBtn.textContent = 'كتم / إنهاء';
                   revokeBtn.addEventListener('click', async () => {
                     await api(`/api/v1/teacher/sessions/${id}/voice-requests/${req.id}`, 'PATCH', { status: 'REVOKED' });
                     voiceBtn.click();
@@ -349,7 +349,7 @@
         obsDetails.style.borderRadius = '6px';
         const obsSummary = document.createElement('summary');
         obsSummary.style.cursor = 'pointer';
-        obsSummary.textContent = '⚙️ خيار بديل: بيانات البث الخارجي (OBS أو vMix)';
+        obsSummary.textContent = 'خيار بديل: بيانات البث الخارجي (OBS أو vMix)';
         const note = document.createElement('p'); note.textContent = 'بيانات البث سرية. انسخها الآن إلى إعدادات البث في OBS أو البرنامج المعتمد.';
         const endpoint = document.createElement('p'); endpoint.textContent = `عنوان البث: ${stream.ingest_url}`;
         const key = document.createElement('p'); key.textContent = `مفتاح البث: ${stream.stream_key}`;
@@ -399,12 +399,12 @@
         voiceBar.style.gap = '8px';
 
         const voiceInfo = document.createElement('span');
-        voiceInfo.textContent = '🔇 المايك مغلق افتراضياً (مشاركة صوتية فقط عند إذن الأستاذ)';
+        voiceInfo.textContent = 'المايك مغلق افتراضياً (مشاركة صوتية فقط عند إذن الأستاذ)';
 
         const reqVoiceBtn = document.createElement('button');
         reqVoiceBtn.className = 'button button-small button-secondary';
         reqVoiceBtn.type = 'button';
-        reqVoiceBtn.textContent = '🎙️ طلب المشاركة الصوتية';
+        reqVoiceBtn.textContent = 'طلب المشاركة الصوتية';
 
         reqVoiceBtn.addEventListener('click', async () => {
           reqVoiceBtn.disabled = true;
@@ -415,11 +415,11 @@
               try {
                 const { voice_status } = await api(`/api/v1/sessions/${id}/voice-requests/me`);
                 if (voice_status && voice_status.status === 'APPROVED') {
-                  voiceInfo.textContent = '🟢 وافق الأستاذ على مشاركتك الصوتية!';
+                  voiceInfo.textContent = 'وافق الأستاذ على مشاركتك الصوتية!';
                   voiceInfo.style.color = '#15803d';
                   clearInterval(pollInterval);
                 } else if (voice_status && (voice_status.status === 'REVOKED' || voice_status.status === 'REJECTED')) {
-                  voiceInfo.textContent = '🔇 تم كتم/إنهاء المشاركة الصوتية من قِبل الأستاذ.';
+                  voiceInfo.textContent = 'تم كتم/إنهاء المشاركة الصوتية من قِبل الأستاذ.';
                   voiceInfo.style.color = '';
                   reqVoiceBtn.disabled = false;
                   clearInterval(pollInterval);
@@ -440,7 +440,7 @@
       if (error.message && (error.message.includes('Cloudflare Stream') || error.message.includes('مزود البث'))) {
         output.innerHTML = `
           <div class="message error" style="padding: 14px; border-radius: 8px; line-height: 1.7; text-align: right;">
-            <strong style="display:block; margin-bottom: 6px;">⚠️ لم يتم تفعيل خدمة البث المباشر (Cloudflare Stream) في الخادم:</strong>
+            <strong style="display:block; margin-bottom: 6px;">لم يتم تفعيل خدمة البث المباشر (Cloudflare Stream) في الخادم:</strong>
             لتشغيل استوديو البث بالكاميرا والمايكروفون فعلياً، يلزم توفير مفاتيح حساب Cloudflare Stream في ملف <code>.env</code> أو في إعدادات البيئة (Render Environment):<br>
             • <code>STREAM_PROVIDER=cloudflare_stream</code><br>
             • <code>CLOUDFLARE_ACCOUNT_ID</code><br>
@@ -451,7 +451,7 @@
             </span>
           </div>`;
       } else {
-        showMessage(output, '⚠️ ' + error.message, true);
+        showMessage(output, '' + error.message, true);
       }
     }
     finally { button.disabled = false; }

@@ -7,6 +7,7 @@ load_environment(PROJECT_ROOT . '/.env');
 require_once PROJECT_ROOT . '/app/Support/config.php';
 require_once PROJECT_ROOT . '/app/Support/logger.php';
 require_once PROJECT_ROOT . '/app/Support/covers.php';
+require_once PROJECT_ROOT . '/app/Support/icons.php';
 
 date_default_timezone_set(env_value('APP_TIMEZONE', 'Africa/Khartoum'));
 ini_set('log_errors', '1');
