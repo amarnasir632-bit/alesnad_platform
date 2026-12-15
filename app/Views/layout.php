@@ -27,9 +27,8 @@ if ($user) {
   <meta name="description" content="منصة الإسناد الأكاديمي للتعلم ومتابعة المحتوى الدراسي المنهج السوداني.">
   <title><?= e($title) ?> | الإسناد الأكاديمي</title>
   <link rel="stylesheet" href="/assets/css/style.css">
-  <?php if (($page ?? '') === 'home'): ?><link rel="stylesheet" href="/assets/css/version3.css"><?php endif; ?>
 </head>
-<body class="<?= ($page ?? '') === 'home' ? 'submitted-home' : '' ?>">
+<body>
 
   <!-- رابط الانتقال السريع للمحتوى لمستخدمي قارئات الشاشة ولوحة المفاتيح -->
   <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
@@ -341,9 +340,21 @@ if ($user) {
     </div>
   </div>
 
+
+  <nav class="mobile-bottom-nav" aria-label="تنقل سريع">
+    <a class="<?= $currentPage === 'home' ? 'active' : '' ?>" href="<?= e(url('home')) ?>"><span aria-hidden="true">🏠</span>الرئيسية</a>
+    <a class="<?= ($currentPage === 'subjects' || $currentPage === 'subject') ? 'active' : '' ?>" href="<?= e(url('subjects')) ?>"><span aria-hidden="true">📚</span>المواد</a>
+    <?php if ($user): ?>
+      <a class="<?= $currentPage === 'quizzes' ? 'active' : '' ?>" href="<?= e(url('quizzes')) ?>"><span aria-hidden="true">📝</span>الاختبارات</a>
+      <a class="<?= $currentPage === 'account' ? 'active' : '' ?>" href="<?= e(url('account')) ?>"><span aria-hidden="true">👤</span>حسابي</a>
+    <?php else: ?>
+      <a class="<?= $currentPage === 'register' ? 'active' : '' ?>" href="<?= e(url('register')) ?>"><span aria-hidden="true">✍️</span>إنشاء حساب</a>
+      <a class="<?= $currentPage === 'login' ? 'active' : '' ?>" href="<?= e(url('login')) ?>"><span aria-hidden="true">🔑</span>دخول</a>
+    <?php endif; ?>
+  </nav>
+
   <!-- السكربتات التفاعلية العامة -->
   <script src="/assets/js/main.js" defer></script>
-  <?php if (($page ?? '') === 'home'): ?><script src="/assets/js/version3.js" defer></script><?php endif; ?>
   <?php if (($page ?? '') === 'questions'): ?><script src="/assets/js/questions.js" defer></script><?php endif; ?>
   <?php if (($page ?? '') === 'library'): ?><script src="/assets/js/library.js" defer></script><?php endif; ?>
   <?php if (($page ?? '') === 'quizzes'): ?><script src="/assets/js/quizzes.js" defer></script><?php endif; ?>

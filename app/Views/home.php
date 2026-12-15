@@ -6,47 +6,6 @@ $isTeacher = $user && user_has_role('teacher');
 $isStudent = $user && user_has_role('student');
 ?>
 
-<!-- =========================================================================
-     لوحة الإعلانات والتنبيهات المدرسية الأكاديمية (School Announcements & Noticeboard)
-     ========================================================================= -->
-<?php 
-$announcementsList = $data['published_announcements'] ?? [];
-$topAnnouncement = !empty($announcementsList) ? $announcementsList[0] : null;
-$announcementCover = $topAnnouncement ? get_announcement_cover_data($topAnnouncement['cover_style'] ?? 'gradient_blue', $topAnnouncement['priority'] ?? 'NORMAL') : null;
-?>
-
-<!-- =========================================================================
-     لوحة الإعلانات والتنبيهات المدرسية الأكاديمية (School Announcements & Noticeboard)
-     ========================================================================= -->
-<section class="announcements-banner" aria-label="لوحة الإعلانات والتنبيهات" style="<?= $announcementCover ? 'border-right: 6px solid ' . e($announcementCover['accent']) . ';' : '' ?>">
-  <div class="announcement-content">
-    <div class="announcement-badge-wrap">
-      <span class="announcement-pulse-dot" aria-hidden="true"></span>
-      <span class="announcement-tag"><?= e($topAnnouncement['badge_label'] ?? '📢 لوحة الإعلانات والتنبيهات المدرسية') ?></span>
-      <span class="announcement-date">
-        <?= $topAnnouncement ? e(date('Y-m-d', strtotime($topAnnouncement['created_at']))) : 'العام الدراسي 2026 / 2027' ?>
-      </span>
-      <?php if ($topAnnouncement && $topAnnouncement['priority'] === 'URGENT'): ?>
-        <span class="status-pill status-pill-danger">🚨 تنبيه عاجل</span>
-      <?php endif; ?>
-    </div>
-    <div class="announcement-body">
-      <h2 class="announcement-title">
-        <?= e($topAnnouncement['title'] ?? 'انطلاق جدول الحصص المباشرة والاختبارات التجريبية للمنهج السوداني') ?>
-      </h2>
-      <p class="announcement-desc">
-        <?= nl2br(e($topAnnouncement['content'] ?? 'نحيطكم علمًا بأن مواعيد الحصص التفاعلية وبنك الأسئلة المعتمد متاحة الآن لكافة الطلاب والأساتذة. يمكنكم متابعة التحديثات وجدول البث الأسبوعي.')) ?>
-      </p>
-    </div>
-  </div>
-  <div class="announcement-actions">
-    <?php if ($isAdmin || $isTeacher): ?>
-      <a href="<?= e(url('announcements')) ?>" class="button button-small button-outline">📢 إدارة الإعلانات</a>
-    <?php endif; ?>
-    <a href="<?= e(url('sessions')) ?>" class="button button-small button-primary">📅 جدول الحصص المباشرة</a>
-    <a href="<?= e(url('subjects')) ?>" class="button button-small button-secondary">📚 المقررات الدراسية</a>
-  </div>
-</section>
 
 <?php if ($isAdmin || $isReviewer): ?>
   <!-- =========================================================================
@@ -242,8 +201,8 @@ $announcementCover = $topAnnouncement ? get_announcement_cover_data($topAnnounce
         <h1>تعلّم بسهولة،<br>وتقدّم بثقة وإتقان.</h1>
         <p class="hero-lead">بيئة تعليمية عربية حديثة تجمع المواد والدروس، بنك الأسئلة، الامتحانات السابقة، والحصص التفاعلية لمساعدتك في تحقيق أعلى النتائج.</p>
         <div class="hero-actions">
-          <a class="button button-primary button-large" href="<?= e(url('subjects')) ?>">تصفح المواد الدراسية ←</a>
-          <a class="button button-secondary button-large" href="<?= e(url('register')) ?>">إنشاء حساب طالب جديد</a>
+          <a class="button button-primary button-large" href="<?= e(url('register')) ?>">ابدأ الآن: إنشاء حساب طالب ←</a>
+          <a class="button button-secondary button-large" href="<?= e(url('subjects')) ?>">تصفح المواد الدراسية أولاً</a>
         </div>
       </div>
       <div class="visual-box" aria-label="شعار منصة الإسناد الأكاديمي">
@@ -253,7 +212,58 @@ $announcementCover = $topAnnouncement ? get_announcement_cover_data($topAnnounce
       </div>
     </div>
   </section>
+
+  <section class="start-steps" aria-label="كيف تبدأ في المنصة">
+    <h2>ابدأ من هنا — ثلاث خطوات فقط</h2>
+    <ol class="start-steps-grid">
+      <li><a href="<?= e(url('register')) ?>"><span class="step-num-badge">1</span><strong>أنشئ حسابك</strong><small>حساب طالب جديد في دقيقة، أو سجّل دخولك إن كان لديك حساب.</small></a></li>
+      <li><a href="<?= e(url('subjects')) ?>"><span class="step-num-badge">2</span><strong>اختر مادتك</strong><small>تصفح مواد صفك الدراسي وافتح الدرس الذي تريده.</small></a></li>
+      <li><a href="<?= e(url('questions')) ?>"><span class="step-num-badge">3</span><strong>ادرس واختبر نفسك</strong><small>تدرّب على بنك الأسئلة ثم ادخل الاختبارات الإلكترونية.</small></a></li>
+    </ol>
+  </section>
 <?php endif; ?>
+
+<!-- =========================================================================
+     لوحة الإعلانات والتنبيهات المدرسية الأكاديمية (School Announcements & Noticeboard)
+     ========================================================================= -->
+<?php 
+$announcementsList = $data['published_announcements'] ?? [];
+$topAnnouncement = !empty($announcementsList) ? $announcementsList[0] : null;
+$announcementCover = $topAnnouncement ? get_announcement_cover_data($topAnnouncement['cover_style'] ?? 'gradient_blue', $topAnnouncement['priority'] ?? 'NORMAL') : null;
+?>
+
+<!-- =========================================================================
+     لوحة الإعلانات والتنبيهات المدرسية الأكاديمية (School Announcements & Noticeboard)
+     ========================================================================= -->
+<section class="announcements-banner" aria-label="لوحة الإعلانات والتنبيهات" style="<?= $announcementCover ? 'border-right: 6px solid ' . e($announcementCover['accent']) . ';' : '' ?>">
+  <div class="announcement-content">
+    <div class="announcement-badge-wrap">
+      <span class="announcement-pulse-dot" aria-hidden="true"></span>
+      <span class="announcement-tag"><?= e($topAnnouncement['badge_label'] ?? '📢 لوحة الإعلانات والتنبيهات المدرسية') ?></span>
+      <span class="announcement-date">
+        <?= $topAnnouncement ? e(date('Y-m-d', strtotime($topAnnouncement['created_at']))) : 'العام الدراسي 2026 / 2027' ?>
+      </span>
+      <?php if ($topAnnouncement && $topAnnouncement['priority'] === 'URGENT'): ?>
+        <span class="status-pill status-pill-danger">🚨 تنبيه عاجل</span>
+      <?php endif; ?>
+    </div>
+    <div class="announcement-body">
+      <h2 class="announcement-title">
+        <?= e($topAnnouncement['title'] ?? 'انطلاق جدول الحصص المباشرة والاختبارات التجريبية للمنهج السوداني') ?>
+      </h2>
+      <p class="announcement-desc">
+        <?= nl2br(e($topAnnouncement['content'] ?? 'نحيطكم علمًا بأن مواعيد الحصص التفاعلية وبنك الأسئلة المعتمد متاحة الآن لكافة الطلاب والأساتذة. يمكنكم متابعة التحديثات وجدول البث الأسبوعي.')) ?>
+      </p>
+    </div>
+  </div>
+  <div class="announcement-actions">
+    <?php if ($isAdmin || $isTeacher): ?>
+      <a href="<?= e(url('announcements')) ?>" class="button button-small button-outline">📢 إدارة الإعلانات</a>
+    <?php endif; ?>
+    <a href="<?= e(url('sessions')) ?>" class="button button-small button-primary">📅 جدول الحصص المباشرة</a>
+    <a href="<?= e(url('subjects')) ?>" class="button button-small button-secondary">📚 المقررات الدراسية</a>
+  </div>
+</section>
 
 <!-- =========================================================================
      عرض المواد الدراسية المقررة (الكتالوج المتاح)
