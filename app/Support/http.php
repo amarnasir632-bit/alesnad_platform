@@ -70,8 +70,16 @@ function verify_csrf(): void
     $sent = $_POST['_csrf'] ?? '';
     $stored = $_SESSION['csrf_token'] ?? '';
     if (!is_string($sent) || !is_string($stored) || $stored === '' || !hash_equals($stored, $sent)) {
-        http_response_code(419);
-        exit('انتهت صلاحية الطلب. حدّث الصفحة وحاول مرة أخرى.');
+        // Sessions live in container files, so a redeploy/restart (or the idle
+        // timeout) invalidates tokens in already-open forms. Send the user back
+        // to the same page with a fresh form instead of a dead-end white page.
+        unset($_SESSION['csrf_token']);
+        csrf_token();
+        flash('error', 'انتهت صلاحية الطلب. حدّثنا الصفحة لك، حاول مرة أخرى.');
+        $page = is_string($_GET['page'] ?? null) && preg_match('/^[a-z0-9_-]+$/', $_GET['page']) === 1
+            ? $_GET['page']
+            : 'home';
+        redirect(url($page));
     }
 }
 

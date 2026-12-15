@@ -11,4 +11,8 @@ sed -i -E "s/^Listen 80$/Listen ${port}/" /etc/apache2/ports.conf
 
 # Free Render has no pre-deploy command. The migration runner serializes concurrent starts.
 php database/migrate.php
+# Temporary easy demo login, scoped to the demo service hostname only.
+if [[ "${RENDER_EXTERNAL_URL:-}" == *"alesnad-demo"* ]]; then
+  php database/seed_demo.php
+fi
 exec apache2-foreground
